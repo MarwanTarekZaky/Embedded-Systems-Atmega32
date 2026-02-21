@@ -1,0 +1,1229 @@
+
+Online7.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         0000098a  00000000  00000000  00000094  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         0000002c  00800060  0000098a  00000a1e  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .bss          0000000c  0080008c  0080008c  00000a4a  2**0
+                  ALLOC
+  3 .comment      00000030  00000000  00000000  00000a4a  2**0
+                  CONTENTS, READONLY
+  4 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  00000a7c  2**2
+                  CONTENTS, READONLY
+  5 .debug_info   000004e6  00000000  00000000  00000ab8  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_abbrev 000004a3  00000000  00000000  00000f9e  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_line   00000116  00000000  00000000  00001441  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_str    00000196  00000000  00000000  00001557  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 2a 00 	jmp	0x54	; 0x54 <__ctors_end>
+   4:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+   8:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+   c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  10:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  14:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  18:	0c 94 fd 03 	jmp	0x7fa	; 0x7fa <__vector_6>
+  1c:	0c 94 ab 03 	jmp	0x756	; 0x756 <__vector_7>
+  20:	0c 94 d4 03 	jmp	0x7a8	; 0x7a8 <__vector_8>
+  24:	0c 94 82 03 	jmp	0x704	; 0x704 <__vector_9>
+  28:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  2c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  30:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  34:	0c 94 26 04 	jmp	0x84c	; 0x84c <__vector_13>
+  38:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  3c:	0c 94 4f 04 	jmp	0x89e	; 0x89e <__vector_15>
+  40:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  44:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  48:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  4c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  50:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+
+00000054 <__ctors_end>:
+  54:	11 24       	eor	r1, r1
+  56:	1f be       	out	0x3f, r1	; 63
+  58:	cf e5       	ldi	r28, 0x5F	; 95
+  5a:	d8 e0       	ldi	r29, 0x08	; 8
+  5c:	de bf       	out	0x3e, r29	; 62
+  5e:	cd bf       	out	0x3d, r28	; 61
+
+00000060 <__do_copy_data>:
+  60:	10 e0       	ldi	r17, 0x00	; 0
+  62:	a0 e6       	ldi	r26, 0x60	; 96
+  64:	b0 e0       	ldi	r27, 0x00	; 0
+  66:	ea e8       	ldi	r30, 0x8A	; 138
+  68:	f9 e0       	ldi	r31, 0x09	; 9
+  6a:	02 c0       	rjmp	.+4      	; 0x70 <__do_copy_data+0x10>
+  6c:	05 90       	lpm	r0, Z+
+  6e:	0d 92       	st	X+, r0
+  70:	ac 38       	cpi	r26, 0x8C	; 140
+  72:	b1 07       	cpc	r27, r17
+  74:	d9 f7       	brne	.-10     	; 0x6c <__do_copy_data+0xc>
+
+00000076 <__do_clear_bss>:
+  76:	20 e0       	ldi	r18, 0x00	; 0
+  78:	ac e8       	ldi	r26, 0x8C	; 140
+  7a:	b0 e0       	ldi	r27, 0x00	; 0
+  7c:	01 c0       	rjmp	.+2      	; 0x80 <.do_clear_bss_start>
+
+0000007e <.do_clear_bss_loop>:
+  7e:	1d 92       	st	X+, r1
+
+00000080 <.do_clear_bss_start>:
+  80:	a8 39       	cpi	r26, 0x98	; 152
+  82:	b2 07       	cpc	r27, r18
+  84:	e1 f7       	brne	.-8      	; 0x7e <.do_clear_bss_loop>
+  86:	0e 94 c9 01 	call	0x392	; 0x392 <main>
+  8a:	0c 94 c3 04 	jmp	0x986	; 0x986 <_exit>
+
+0000008e <__bad_interrupt>:
+  8e:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+00000092 <LCD_WriteCommand>:
+  92:	cf 93       	push	r28
+  94:	c8 2f       	mov	r28, r24
+  96:	60 e0       	ldi	r22, 0x00	; 0
+  98:	81 e0       	ldi	r24, 0x01	; 1
+  9a:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+  9e:	6c 2f       	mov	r22, r28
+  a0:	66 1f       	adc	r22, r22
+  a2:	66 27       	eor	r22, r22
+  a4:	66 1f       	adc	r22, r22
+  a6:	86 e0       	ldi	r24, 0x06	; 6
+  a8:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+  ac:	c6 fb       	bst	r28, 6
+  ae:	66 27       	eor	r22, r22
+  b0:	60 f9       	bld	r22, 0
+  b2:	85 e0       	ldi	r24, 0x05	; 5
+  b4:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+  b8:	c5 fb       	bst	r28, 5
+  ba:	66 27       	eor	r22, r22
+  bc:	60 f9       	bld	r22, 0
+  be:	84 e0       	ldi	r24, 0x04	; 4
+  c0:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+  c4:	c4 fb       	bst	r28, 4
+  c6:	66 27       	eor	r22, r22
+  c8:	60 f9       	bld	r22, 0
+  ca:	83 e0       	ldi	r24, 0x03	; 3
+  cc:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+  d0:	61 e0       	ldi	r22, 0x01	; 1
+  d2:	82 e0       	ldi	r24, 0x02	; 2
+  d4:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+  d8:	8f ec       	ldi	r24, 0xCF	; 207
+  da:	97 e0       	ldi	r25, 0x07	; 7
+  dc:	01 97       	sbiw	r24, 0x01	; 1
+  de:	f1 f7       	brne	.-4      	; 0xdc <LCD_WriteCommand+0x4a>
+  e0:	00 c0       	rjmp	.+0      	; 0xe2 <LCD_WriteCommand+0x50>
+  e2:	00 00       	nop
+  e4:	60 e0       	ldi	r22, 0x00	; 0
+  e6:	82 e0       	ldi	r24, 0x02	; 2
+  e8:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+  ec:	8f ec       	ldi	r24, 0xCF	; 207
+  ee:	97 e0       	ldi	r25, 0x07	; 7
+  f0:	01 97       	sbiw	r24, 0x01	; 1
+  f2:	f1 f7       	brne	.-4      	; 0xf0 <LCD_WriteCommand+0x5e>
+  f4:	00 c0       	rjmp	.+0      	; 0xf6 <LCD_WriteCommand+0x64>
+  f6:	00 00       	nop
+  f8:	c3 fb       	bst	r28, 3
+  fa:	66 27       	eor	r22, r22
+  fc:	60 f9       	bld	r22, 0
+  fe:	86 e0       	ldi	r24, 0x06	; 6
+ 100:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 104:	c2 fb       	bst	r28, 2
+ 106:	66 27       	eor	r22, r22
+ 108:	60 f9       	bld	r22, 0
+ 10a:	85 e0       	ldi	r24, 0x05	; 5
+ 10c:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 110:	c1 fb       	bst	r28, 1
+ 112:	66 27       	eor	r22, r22
+ 114:	60 f9       	bld	r22, 0
+ 116:	84 e0       	ldi	r24, 0x04	; 4
+ 118:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 11c:	6c 2f       	mov	r22, r28
+ 11e:	61 70       	andi	r22, 0x01	; 1
+ 120:	83 e0       	ldi	r24, 0x03	; 3
+ 122:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 126:	61 e0       	ldi	r22, 0x01	; 1
+ 128:	82 e0       	ldi	r24, 0x02	; 2
+ 12a:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 12e:	8f ec       	ldi	r24, 0xCF	; 207
+ 130:	97 e0       	ldi	r25, 0x07	; 7
+ 132:	01 97       	sbiw	r24, 0x01	; 1
+ 134:	f1 f7       	brne	.-4      	; 0x132 <LCD_WriteCommand+0xa0>
+ 136:	00 c0       	rjmp	.+0      	; 0x138 <LCD_WriteCommand+0xa6>
+ 138:	00 00       	nop
+ 13a:	60 e0       	ldi	r22, 0x00	; 0
+ 13c:	82 e0       	ldi	r24, 0x02	; 2
+ 13e:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 142:	8f ec       	ldi	r24, 0xCF	; 207
+ 144:	97 e0       	ldi	r25, 0x07	; 7
+ 146:	01 97       	sbiw	r24, 0x01	; 1
+ 148:	f1 f7       	brne	.-4      	; 0x146 <LCD_WriteCommand+0xb4>
+ 14a:	00 c0       	rjmp	.+0      	; 0x14c <LCD_WriteCommand+0xba>
+ 14c:	00 00       	nop
+ 14e:	cf 91       	pop	r28
+ 150:	08 95       	ret
+
+00000152 <LCD_WriteData>:
+ 152:	cf 93       	push	r28
+ 154:	c8 2f       	mov	r28, r24
+ 156:	61 e0       	ldi	r22, 0x01	; 1
+ 158:	81 e0       	ldi	r24, 0x01	; 1
+ 15a:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 15e:	6c 2f       	mov	r22, r28
+ 160:	66 1f       	adc	r22, r22
+ 162:	66 27       	eor	r22, r22
+ 164:	66 1f       	adc	r22, r22
+ 166:	86 e0       	ldi	r24, 0x06	; 6
+ 168:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 16c:	c6 fb       	bst	r28, 6
+ 16e:	66 27       	eor	r22, r22
+ 170:	60 f9       	bld	r22, 0
+ 172:	85 e0       	ldi	r24, 0x05	; 5
+ 174:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 178:	c5 fb       	bst	r28, 5
+ 17a:	66 27       	eor	r22, r22
+ 17c:	60 f9       	bld	r22, 0
+ 17e:	84 e0       	ldi	r24, 0x04	; 4
+ 180:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 184:	c4 fb       	bst	r28, 4
+ 186:	66 27       	eor	r22, r22
+ 188:	60 f9       	bld	r22, 0
+ 18a:	83 e0       	ldi	r24, 0x03	; 3
+ 18c:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 190:	61 e0       	ldi	r22, 0x01	; 1
+ 192:	82 e0       	ldi	r24, 0x02	; 2
+ 194:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 198:	8f ec       	ldi	r24, 0xCF	; 207
+ 19a:	97 e0       	ldi	r25, 0x07	; 7
+ 19c:	01 97       	sbiw	r24, 0x01	; 1
+ 19e:	f1 f7       	brne	.-4      	; 0x19c <LCD_WriteData+0x4a>
+ 1a0:	00 c0       	rjmp	.+0      	; 0x1a2 <LCD_WriteData+0x50>
+ 1a2:	00 00       	nop
+ 1a4:	60 e0       	ldi	r22, 0x00	; 0
+ 1a6:	82 e0       	ldi	r24, 0x02	; 2
+ 1a8:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 1ac:	8f ec       	ldi	r24, 0xCF	; 207
+ 1ae:	97 e0       	ldi	r25, 0x07	; 7
+ 1b0:	01 97       	sbiw	r24, 0x01	; 1
+ 1b2:	f1 f7       	brne	.-4      	; 0x1b0 <LCD_WriteData+0x5e>
+ 1b4:	00 c0       	rjmp	.+0      	; 0x1b6 <LCD_WriteData+0x64>
+ 1b6:	00 00       	nop
+ 1b8:	c3 fb       	bst	r28, 3
+ 1ba:	66 27       	eor	r22, r22
+ 1bc:	60 f9       	bld	r22, 0
+ 1be:	86 e0       	ldi	r24, 0x06	; 6
+ 1c0:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 1c4:	c2 fb       	bst	r28, 2
+ 1c6:	66 27       	eor	r22, r22
+ 1c8:	60 f9       	bld	r22, 0
+ 1ca:	85 e0       	ldi	r24, 0x05	; 5
+ 1cc:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 1d0:	c1 fb       	bst	r28, 1
+ 1d2:	66 27       	eor	r22, r22
+ 1d4:	60 f9       	bld	r22, 0
+ 1d6:	84 e0       	ldi	r24, 0x04	; 4
+ 1d8:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 1dc:	6c 2f       	mov	r22, r28
+ 1de:	61 70       	andi	r22, 0x01	; 1
+ 1e0:	83 e0       	ldi	r24, 0x03	; 3
+ 1e2:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 1e6:	61 e0       	ldi	r22, 0x01	; 1
+ 1e8:	82 e0       	ldi	r24, 0x02	; 2
+ 1ea:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 1ee:	8f ec       	ldi	r24, 0xCF	; 207
+ 1f0:	97 e0       	ldi	r25, 0x07	; 7
+ 1f2:	01 97       	sbiw	r24, 0x01	; 1
+ 1f4:	f1 f7       	brne	.-4      	; 0x1f2 <LCD_WriteData+0xa0>
+ 1f6:	00 c0       	rjmp	.+0      	; 0x1f8 <LCD_WriteData+0xa6>
+ 1f8:	00 00       	nop
+ 1fa:	60 e0       	ldi	r22, 0x00	; 0
+ 1fc:	82 e0       	ldi	r24, 0x02	; 2
+ 1fe:	0e 94 23 02 	call	0x446	; 0x446 <DIO_WritePin>
+ 202:	8f ec       	ldi	r24, 0xCF	; 207
+ 204:	97 e0       	ldi	r25, 0x07	; 7
+ 206:	01 97       	sbiw	r24, 0x01	; 1
+ 208:	f1 f7       	brne	.-4      	; 0x206 <LCD_WriteData+0xb4>
+ 20a:	00 c0       	rjmp	.+0      	; 0x20c <LCD_WriteData+0xba>
+ 20c:	00 00       	nop
+ 20e:	cf 91       	pop	r28
+ 210:	08 95       	ret
+
+00000212 <LCD_Init>:
+ 212:	2f e7       	ldi	r18, 0x7F	; 127
+ 214:	88 e3       	ldi	r24, 0x38	; 56
+ 216:	91 e0       	ldi	r25, 0x01	; 1
+ 218:	21 50       	subi	r18, 0x01	; 1
+ 21a:	80 40       	sbci	r24, 0x00	; 0
+ 21c:	90 40       	sbci	r25, 0x00	; 0
+ 21e:	e1 f7       	brne	.-8      	; 0x218 <LCD_Init+0x6>
+ 220:	00 c0       	rjmp	.+0      	; 0x222 <LCD_Init+0x10>
+ 222:	00 00       	nop
+ 224:	82 e0       	ldi	r24, 0x02	; 2
+ 226:	0e 94 49 00 	call	0x92	; 0x92 <LCD_WriteCommand>
+ 22a:	88 e2       	ldi	r24, 0x28	; 40
+ 22c:	0e 94 49 00 	call	0x92	; 0x92 <LCD_WriteCommand>
+ 230:	8c e0       	ldi	r24, 0x0C	; 12
+ 232:	0e 94 49 00 	call	0x92	; 0x92 <LCD_WriteCommand>
+ 236:	81 e0       	ldi	r24, 0x01	; 1
+ 238:	0e 94 49 00 	call	0x92	; 0x92 <LCD_WriteCommand>
+ 23c:	8f ec       	ldi	r24, 0xCF	; 207
+ 23e:	97 e0       	ldi	r25, 0x07	; 7
+ 240:	01 97       	sbiw	r24, 0x01	; 1
+ 242:	f1 f7       	brne	.-4      	; 0x240 <LCD_Init+0x2e>
+ 244:	00 c0       	rjmp	.+0      	; 0x246 <LCD_Init+0x34>
+ 246:	00 00       	nop
+ 248:	86 e0       	ldi	r24, 0x06	; 6
+ 24a:	0c 94 49 00 	jmp	0x92	; 0x92 <LCD_WriteCommand>
+
+0000024e <LCD_WriteString>:
+ 24e:	0f 93       	push	r16
+ 250:	1f 93       	push	r17
+ 252:	cf 93       	push	r28
+ 254:	8c 01       	movw	r16, r24
+ 256:	c0 e0       	ldi	r28, 0x00	; 0
+ 258:	f8 01       	movw	r30, r16
+ 25a:	ec 0f       	add	r30, r28
+ 25c:	f1 1d       	adc	r31, r1
+ 25e:	80 81       	ld	r24, Z
+ 260:	88 23       	and	r24, r24
+ 262:	21 f0       	breq	.+8      	; 0x26c <LCD_WriteString+0x1e>
+ 264:	0e 94 a9 00 	call	0x152	; 0x152 <LCD_WriteData>
+ 268:	cf 5f       	subi	r28, 0xFF	; 255
+ 26a:	f6 cf       	rjmp	.-20     	; 0x258 <LCD_WriteString+0xa>
+ 26c:	cf 91       	pop	r28
+ 26e:	1f 91       	pop	r17
+ 270:	0f 91       	pop	r16
+ 272:	08 95       	ret
+
+00000274 <LCD_WriteNumber>:
+ 274:	4f 92       	push	r4
+ 276:	5f 92       	push	r5
+ 278:	6f 92       	push	r6
+ 27a:	7f 92       	push	r7
+ 27c:	af 92       	push	r10
+ 27e:	bf 92       	push	r11
+ 280:	cf 92       	push	r12
+ 282:	df 92       	push	r13
+ 284:	ef 92       	push	r14
+ 286:	ff 92       	push	r15
+ 288:	1f 93       	push	r17
+ 28a:	cf 93       	push	r28
+ 28c:	df 93       	push	r29
+ 28e:	cd b7       	in	r28, 0x3d	; 61
+ 290:	de b7       	in	r29, 0x3e	; 62
+ 292:	64 97       	sbiw	r28, 0x14	; 20
+ 294:	0f b6       	in	r0, 0x3f	; 63
+ 296:	f8 94       	cli
+ 298:	de bf       	out	0x3e, r29	; 62
+ 29a:	0f be       	out	0x3f, r0	; 63
+ 29c:	cd bf       	out	0x3d, r28	; 61
+ 29e:	6b 01       	movw	r12, r22
+ 2a0:	7c 01       	movw	r14, r24
+ 2a2:	61 15       	cp	r22, r1
+ 2a4:	71 05       	cpc	r23, r1
+ 2a6:	81 05       	cpc	r24, r1
+ 2a8:	91 05       	cpc	r25, r1
+ 2aa:	b1 f4       	brne	.+44     	; 0x2d8 <LCD_WriteNumber+0x64>
+ 2ac:	80 e3       	ldi	r24, 0x30	; 48
+ 2ae:	64 96       	adiw	r28, 0x14	; 20
+ 2b0:	0f b6       	in	r0, 0x3f	; 63
+ 2b2:	f8 94       	cli
+ 2b4:	de bf       	out	0x3e, r29	; 62
+ 2b6:	0f be       	out	0x3f, r0	; 63
+ 2b8:	cd bf       	out	0x3d, r28	; 61
+ 2ba:	df 91       	pop	r29
+ 2bc:	cf 91       	pop	r28
+ 2be:	1f 91       	pop	r17
+ 2c0:	ff 90       	pop	r15
+ 2c2:	ef 90       	pop	r14
+ 2c4:	df 90       	pop	r13
+ 2c6:	cf 90       	pop	r12
+ 2c8:	bf 90       	pop	r11
+ 2ca:	af 90       	pop	r10
+ 2cc:	7f 90       	pop	r7
+ 2ce:	6f 90       	pop	r6
+ 2d0:	5f 90       	pop	r5
+ 2d2:	4f 90       	pop	r4
+ 2d4:	0c 94 a9 00 	jmp	0x152	; 0x152 <LCD_WriteData>
+ 2d8:	97 ff       	sbrs	r25, 7
+ 2da:	0b c0       	rjmp	.+22     	; 0x2f2 <LCD_WriteNumber+0x7e>
+ 2dc:	f0 94       	com	r15
+ 2de:	e0 94       	com	r14
+ 2e0:	d0 94       	com	r13
+ 2e2:	c0 94       	com	r12
+ 2e4:	c1 1c       	adc	r12, r1
+ 2e6:	d1 1c       	adc	r13, r1
+ 2e8:	e1 1c       	adc	r14, r1
+ 2ea:	f1 1c       	adc	r15, r1
+ 2ec:	8d e2       	ldi	r24, 0x2D	; 45
+ 2ee:	0e 94 a9 00 	call	0x152	; 0x152 <LCD_WriteData>
+ 2f2:	10 e0       	ldi	r17, 0x00	; 0
+ 2f4:	9a e0       	ldi	r25, 0x0A	; 10
+ 2f6:	49 2e       	mov	r4, r25
+ 2f8:	51 2c       	mov	r5, r1
+ 2fa:	61 2c       	mov	r6, r1
+ 2fc:	71 2c       	mov	r7, r1
+ 2fe:	aa 24       	eor	r10, r10
+ 300:	a3 94       	inc	r10
+ 302:	b1 2c       	mov	r11, r1
+ 304:	ac 0e       	add	r10, r28
+ 306:	bd 1e       	adc	r11, r29
+ 308:	a1 0e       	add	r10, r17
+ 30a:	b1 1c       	adc	r11, r1
+ 30c:	c7 01       	movw	r24, r14
+ 30e:	b6 01       	movw	r22, r12
+ 310:	a3 01       	movw	r20, r6
+ 312:	92 01       	movw	r18, r4
+ 314:	0e 94 a4 04 	call	0x948	; 0x948 <__divmodsi4>
+ 318:	60 5d       	subi	r22, 0xD0	; 208
+ 31a:	f5 01       	movw	r30, r10
+ 31c:	60 83       	st	Z, r22
+ 31e:	69 01       	movw	r12, r18
+ 320:	7a 01       	movw	r14, r20
+ 322:	81 e0       	ldi	r24, 0x01	; 1
+ 324:	81 0f       	add	r24, r17
+ 326:	c1 14       	cp	r12, r1
+ 328:	d1 04       	cpc	r13, r1
+ 32a:	e1 04       	cpc	r14, r1
+ 32c:	f1 04       	cpc	r15, r1
+ 32e:	11 f0       	breq	.+4      	; 0x334 <LCD_WriteNumber+0xc0>
+ 330:	18 2f       	mov	r17, r24
+ 332:	e5 cf       	rjmp	.-54     	; 0x2fe <LCD_WriteNumber+0x8a>
+ 334:	f1 2e       	mov	r15, r17
+ 336:	f7 fc       	sbrc	r15, 7
+ 338:	0d c0       	rjmp	.+26     	; 0x354 <LCD_WriteNumber+0xe0>
+ 33a:	e1 e0       	ldi	r30, 0x01	; 1
+ 33c:	f0 e0       	ldi	r31, 0x00	; 0
+ 33e:	ec 0f       	add	r30, r28
+ 340:	fd 1f       	adc	r31, r29
+ 342:	ef 0d       	add	r30, r15
+ 344:	f1 1d       	adc	r31, r1
+ 346:	f7 fc       	sbrc	r15, 7
+ 348:	fa 95       	dec	r31
+ 34a:	80 81       	ld	r24, Z
+ 34c:	0e 94 a9 00 	call	0x152	; 0x152 <LCD_WriteData>
+ 350:	fa 94       	dec	r15
+ 352:	f1 cf       	rjmp	.-30     	; 0x336 <LCD_WriteNumber+0xc2>
+ 354:	64 96       	adiw	r28, 0x14	; 20
+ 356:	0f b6       	in	r0, 0x3f	; 63
+ 358:	f8 94       	cli
+ 35a:	de bf       	out	0x3e, r29	; 62
+ 35c:	0f be       	out	0x3f, r0	; 63
+ 35e:	cd bf       	out	0x3d, r28	; 61
+ 360:	df 91       	pop	r29
+ 362:	cf 91       	pop	r28
+ 364:	1f 91       	pop	r17
+ 366:	ff 90       	pop	r15
+ 368:	ef 90       	pop	r14
+ 36a:	df 90       	pop	r13
+ 36c:	cf 90       	pop	r12
+ 36e:	bf 90       	pop	r11
+ 370:	af 90       	pop	r10
+ 372:	7f 90       	pop	r7
+ 374:	6f 90       	pop	r6
+ 376:	5f 90       	pop	r5
+ 378:	4f 90       	pop	r4
+ 37a:	08 95       	ret
+
+0000037c <LCD_GoTo>:
+ 37c:	81 11       	cpse	r24, r1
+ 37e:	02 c0       	rjmp	.+4      	; 0x384 <LCD_GoTo+0x8>
+ 380:	80 e8       	ldi	r24, 0x80	; 128
+ 382:	03 c0       	rjmp	.+6      	; 0x38a <LCD_GoTo+0xe>
+ 384:	81 30       	cpi	r24, 0x01	; 1
+ 386:	21 f4       	brne	.+8      	; 0x390 <LCD_GoTo+0x14>
+ 388:	80 ec       	ldi	r24, 0xC0	; 192
+ 38a:	86 0f       	add	r24, r22
+ 38c:	0c 94 49 00 	jmp	0x92	; 0x92 <LCD_WriteCommand>
+ 390:	08 95       	ret
+
+00000392 <main>:
+ 392:	78 94       	sei
+ 394:	0e 94 a4 02 	call	0x548	; 0x548 <DIO_Init>
+ 398:	0e 94 09 01 	call	0x212	; 0x212 <LCD_Init>
+ 39c:	66 e0       	ldi	r22, 0x06	; 6
+ 39e:	81 e0       	ldi	r24, 0x01	; 1
+ 3a0:	0e 94 0d 02 	call	0x41a	; 0x41a <ADC_Init>
+ 3a4:	80 e6       	ldi	r24, 0x60	; 96
+ 3a6:	90 e0       	ldi	r25, 0x00	; 0
+ 3a8:	0e 94 27 01 	call	0x24e	; 0x24e <LCD_WriteString>
+ 3ac:	2f ef       	ldi	r18, 0xFF	; 255
+ 3ae:	84 e3       	ldi	r24, 0x34	; 52
+ 3b0:	9c e0       	ldi	r25, 0x0C	; 12
+ 3b2:	21 50       	subi	r18, 0x01	; 1
+ 3b4:	80 40       	sbci	r24, 0x00	; 0
+ 3b6:	90 40       	sbci	r25, 0x00	; 0
+ 3b8:	e1 f7       	brne	.-8      	; 0x3b2 <main+0x20>
+ 3ba:	00 c0       	rjmp	.+0      	; 0x3bc <main+0x2a>
+ 3bc:	00 00       	nop
+ 3be:	84 e6       	ldi	r24, 0x64	; 100
+ 3c0:	90 e0       	ldi	r25, 0x00	; 0
+ 3c2:	0e 94 27 01 	call	0x24e	; 0x24e <LCD_WriteString>
+ 3c6:	c0 e0       	ldi	r28, 0x00	; 0
+ 3c8:	6a e0       	ldi	r22, 0x0A	; 10
+ 3ca:	80 e0       	ldi	r24, 0x00	; 0
+ 3cc:	0e 94 be 01 	call	0x37c	; 0x37c <LCD_GoTo>
+ 3d0:	6c 2f       	mov	r22, r28
+ 3d2:	70 e0       	ldi	r23, 0x00	; 0
+ 3d4:	80 e0       	ldi	r24, 0x00	; 0
+ 3d6:	90 e0       	ldi	r25, 0x00	; 0
+ 3d8:	0e 94 3a 01 	call	0x274	; 0x274 <LCD_WriteNumber>
+ 3dc:	cf 5f       	subi	r28, 0xFF	; 255
+ 3de:	c5 30       	cpi	r28, 0x05	; 5
+ 3e0:	79 f4       	brne	.+30     	; 0x400 <__EEPROM_REGION_LENGTH__>
+ 3e2:	82 e0       	ldi	r24, 0x02	; 2
+ 3e4:	0e 94 78 04 	call	0x8f0	; 0x8f0 <WDT_Set>
+ 3e8:	2f e7       	ldi	r18, 0x7F	; 127
+ 3ea:	85 eb       	ldi	r24, 0xB5	; 181
+ 3ec:	91 e0       	ldi	r25, 0x01	; 1
+ 3ee:	21 50       	subi	r18, 0x01	; 1
+ 3f0:	80 40       	sbci	r24, 0x00	; 0
+ 3f2:	90 40       	sbci	r25, 0x00	; 0
+ 3f4:	e1 f7       	brne	.-8      	; 0x3ee <main+0x5c>
+ 3f6:	00 c0       	rjmp	.+0      	; 0x3f8 <main+0x66>
+ 3f8:	00 00       	nop
+ 3fa:	0e 94 7e 04 	call	0x8fc	; 0x8fc <WDT_Stop>
+ 3fe:	03 c0       	rjmp	.+6      	; 0x406 <__EEPROM_REGION_LENGTH__+0x6>
+ 400:	ca 30       	cpi	r28, 0x0A	; 10
+ 402:	09 f4       	brne	.+2      	; 0x406 <__EEPROM_REGION_LENGTH__+0x6>
+ 404:	c0 e0       	ldi	r28, 0x00	; 0
+ 406:	2f ef       	ldi	r18, 0xFF	; 255
+ 408:	82 e5       	ldi	r24, 0x52	; 82
+ 40a:	97 e0       	ldi	r25, 0x07	; 7
+ 40c:	21 50       	subi	r18, 0x01	; 1
+ 40e:	80 40       	sbci	r24, 0x00	; 0
+ 410:	90 40       	sbci	r25, 0x00	; 0
+ 412:	e1 f7       	brne	.-8      	; 0x40c <__EEPROM_REGION_LENGTH__+0xc>
+ 414:	00 c0       	rjmp	.+0      	; 0x416 <__EEPROM_REGION_LENGTH__+0x16>
+ 416:	00 00       	nop
+ 418:	d7 cf       	rjmp	.-82     	; 0x3c8 <main+0x36>
+
+0000041a <ADC_Init>:
+ 41a:	81 30       	cpi	r24, 0x01	; 1
+ 41c:	41 f0       	breq	.+16     	; 0x42e <ADC_Init+0x14>
+ 41e:	20 f0       	brcs	.+8      	; 0x428 <ADC_Init+0xe>
+ 420:	82 30       	cpi	r24, 0x02	; 2
+ 422:	39 f4       	brne	.+14     	; 0x432 <ADC_Init+0x18>
+ 424:	3f 9a       	sbi	0x07, 7	; 7
+ 426:	04 c0       	rjmp	.+8      	; 0x430 <ADC_Init+0x16>
+ 428:	3f 98       	cbi	0x07, 7	; 7
+ 42a:	3e 98       	cbi	0x07, 6	; 7
+ 42c:	02 c0       	rjmp	.+4      	; 0x432 <ADC_Init+0x18>
+ 42e:	3f 98       	cbi	0x07, 7	; 7
+ 430:	3e 9a       	sbi	0x07, 6	; 7
+ 432:	86 b1       	in	r24, 0x06	; 6
+ 434:	88 7f       	andi	r24, 0xF8	; 248
+ 436:	86 b9       	out	0x06, r24	; 6
+ 438:	86 b1       	in	r24, 0x06	; 6
+ 43a:	67 70       	andi	r22, 0x07	; 7
+ 43c:	68 2b       	or	r22, r24
+ 43e:	66 b9       	out	0x06, r22	; 6
+ 440:	3d 98       	cbi	0x07, 5	; 7
+ 442:	37 9a       	sbi	0x06, 7	; 6
+ 444:	08 95       	ret
+
+00000446 <DIO_WritePin>:
+ 446:	98 2f       	mov	r25, r24
+ 448:	96 95       	lsr	r25
+ 44a:	96 95       	lsr	r25
+ 44c:	96 95       	lsr	r25
+ 44e:	87 70       	andi	r24, 0x07	; 7
+ 450:	61 30       	cpi	r22, 0x01	; 1
+ 452:	c1 f5       	brne	.+112    	; 0x4c4 <DIO_WritePin+0x7e>
+ 454:	91 30       	cpi	r25, 0x01	; 1
+ 456:	91 f0       	breq	.+36     	; 0x47c <DIO_WritePin+0x36>
+ 458:	28 f0       	brcs	.+10     	; 0x464 <DIO_WritePin+0x1e>
+ 45a:	92 30       	cpi	r25, 0x02	; 2
+ 45c:	d9 f0       	breq	.+54     	; 0x494 <DIO_WritePin+0x4e>
+ 45e:	93 30       	cpi	r25, 0x03	; 3
+ 460:	29 f1       	breq	.+74     	; 0x4ac <DIO_WritePin+0x66>
+ 462:	08 95       	ret
+ 464:	4b b3       	in	r20, 0x1b	; 27
+ 466:	21 e0       	ldi	r18, 0x01	; 1
+ 468:	30 e0       	ldi	r19, 0x00	; 0
+ 46a:	b9 01       	movw	r22, r18
+ 46c:	02 c0       	rjmp	.+4      	; 0x472 <DIO_WritePin+0x2c>
+ 46e:	66 0f       	add	r22, r22
+ 470:	77 1f       	adc	r23, r23
+ 472:	8a 95       	dec	r24
+ 474:	e2 f7       	brpl	.-8      	; 0x46e <DIO_WritePin+0x28>
+ 476:	cb 01       	movw	r24, r22
+ 478:	84 2b       	or	r24, r20
+ 47a:	3a c0       	rjmp	.+116    	; 0x4f0 <DIO_WritePin+0xaa>
+ 47c:	48 b3       	in	r20, 0x18	; 24
+ 47e:	21 e0       	ldi	r18, 0x01	; 1
+ 480:	30 e0       	ldi	r19, 0x00	; 0
+ 482:	b9 01       	movw	r22, r18
+ 484:	02 c0       	rjmp	.+4      	; 0x48a <DIO_WritePin+0x44>
+ 486:	66 0f       	add	r22, r22
+ 488:	77 1f       	adc	r23, r23
+ 48a:	8a 95       	dec	r24
+ 48c:	e2 f7       	brpl	.-8      	; 0x486 <DIO_WritePin+0x40>
+ 48e:	cb 01       	movw	r24, r22
+ 490:	84 2b       	or	r24, r20
+ 492:	3c c0       	rjmp	.+120    	; 0x50c <DIO_WritePin+0xc6>
+ 494:	45 b3       	in	r20, 0x15	; 21
+ 496:	21 e0       	ldi	r18, 0x01	; 1
+ 498:	30 e0       	ldi	r19, 0x00	; 0
+ 49a:	b9 01       	movw	r22, r18
+ 49c:	02 c0       	rjmp	.+4      	; 0x4a2 <DIO_WritePin+0x5c>
+ 49e:	66 0f       	add	r22, r22
+ 4a0:	77 1f       	adc	r23, r23
+ 4a2:	8a 95       	dec	r24
+ 4a4:	e2 f7       	brpl	.-8      	; 0x49e <DIO_WritePin+0x58>
+ 4a6:	cb 01       	movw	r24, r22
+ 4a8:	84 2b       	or	r24, r20
+ 4aa:	3e c0       	rjmp	.+124    	; 0x528 <DIO_WritePin+0xe2>
+ 4ac:	42 b3       	in	r20, 0x12	; 18
+ 4ae:	21 e0       	ldi	r18, 0x01	; 1
+ 4b0:	30 e0       	ldi	r19, 0x00	; 0
+ 4b2:	b9 01       	movw	r22, r18
+ 4b4:	02 c0       	rjmp	.+4      	; 0x4ba <DIO_WritePin+0x74>
+ 4b6:	66 0f       	add	r22, r22
+ 4b8:	77 1f       	adc	r23, r23
+ 4ba:	8a 95       	dec	r24
+ 4bc:	e2 f7       	brpl	.-8      	; 0x4b6 <DIO_WritePin+0x70>
+ 4be:	cb 01       	movw	r24, r22
+ 4c0:	84 2b       	or	r24, r20
+ 4c2:	40 c0       	rjmp	.+128    	; 0x544 <DIO_WritePin+0xfe>
+ 4c4:	61 11       	cpse	r22, r1
+ 4c6:	3f c0       	rjmp	.+126    	; 0x546 <DIO_WritePin+0x100>
+ 4c8:	91 30       	cpi	r25, 0x01	; 1
+ 4ca:	a1 f0       	breq	.+40     	; 0x4f4 <DIO_WritePin+0xae>
+ 4cc:	28 f0       	brcs	.+10     	; 0x4d8 <DIO_WritePin+0x92>
+ 4ce:	92 30       	cpi	r25, 0x02	; 2
+ 4d0:	f9 f0       	breq	.+62     	; 0x510 <DIO_WritePin+0xca>
+ 4d2:	93 30       	cpi	r25, 0x03	; 3
+ 4d4:	59 f1       	breq	.+86     	; 0x52c <DIO_WritePin+0xe6>
+ 4d6:	08 95       	ret
+ 4d8:	4b b3       	in	r20, 0x1b	; 27
+ 4da:	21 e0       	ldi	r18, 0x01	; 1
+ 4dc:	30 e0       	ldi	r19, 0x00	; 0
+ 4de:	b9 01       	movw	r22, r18
+ 4e0:	02 c0       	rjmp	.+4      	; 0x4e6 <DIO_WritePin+0xa0>
+ 4e2:	66 0f       	add	r22, r22
+ 4e4:	77 1f       	adc	r23, r23
+ 4e6:	8a 95       	dec	r24
+ 4e8:	e2 f7       	brpl	.-8      	; 0x4e2 <DIO_WritePin+0x9c>
+ 4ea:	cb 01       	movw	r24, r22
+ 4ec:	80 95       	com	r24
+ 4ee:	84 23       	and	r24, r20
+ 4f0:	8b bb       	out	0x1b, r24	; 27
+ 4f2:	08 95       	ret
+ 4f4:	48 b3       	in	r20, 0x18	; 24
+ 4f6:	21 e0       	ldi	r18, 0x01	; 1
+ 4f8:	30 e0       	ldi	r19, 0x00	; 0
+ 4fa:	b9 01       	movw	r22, r18
+ 4fc:	02 c0       	rjmp	.+4      	; 0x502 <DIO_WritePin+0xbc>
+ 4fe:	66 0f       	add	r22, r22
+ 500:	77 1f       	adc	r23, r23
+ 502:	8a 95       	dec	r24
+ 504:	e2 f7       	brpl	.-8      	; 0x4fe <DIO_WritePin+0xb8>
+ 506:	cb 01       	movw	r24, r22
+ 508:	80 95       	com	r24
+ 50a:	84 23       	and	r24, r20
+ 50c:	88 bb       	out	0x18, r24	; 24
+ 50e:	08 95       	ret
+ 510:	45 b3       	in	r20, 0x15	; 21
+ 512:	21 e0       	ldi	r18, 0x01	; 1
+ 514:	30 e0       	ldi	r19, 0x00	; 0
+ 516:	b9 01       	movw	r22, r18
+ 518:	02 c0       	rjmp	.+4      	; 0x51e <DIO_WritePin+0xd8>
+ 51a:	66 0f       	add	r22, r22
+ 51c:	77 1f       	adc	r23, r23
+ 51e:	8a 95       	dec	r24
+ 520:	e2 f7       	brpl	.-8      	; 0x51a <DIO_WritePin+0xd4>
+ 522:	cb 01       	movw	r24, r22
+ 524:	80 95       	com	r24
+ 526:	84 23       	and	r24, r20
+ 528:	85 bb       	out	0x15, r24	; 21
+ 52a:	08 95       	ret
+ 52c:	42 b3       	in	r20, 0x12	; 18
+ 52e:	21 e0       	ldi	r18, 0x01	; 1
+ 530:	30 e0       	ldi	r19, 0x00	; 0
+ 532:	b9 01       	movw	r22, r18
+ 534:	02 c0       	rjmp	.+4      	; 0x53a <DIO_WritePin+0xf4>
+ 536:	66 0f       	add	r22, r22
+ 538:	77 1f       	adc	r23, r23
+ 53a:	8a 95       	dec	r24
+ 53c:	e2 f7       	brpl	.-8      	; 0x536 <DIO_WritePin+0xf0>
+ 53e:	cb 01       	movw	r24, r22
+ 540:	80 95       	com	r24
+ 542:	84 23       	and	r24, r20
+ 544:	82 bb       	out	0x12, r24	; 18
+ 546:	08 95       	ret
+
+00000548 <DIO_Init>:
+ 548:	eb e6       	ldi	r30, 0x6B	; 107
+ 54a:	f0 e0       	ldi	r31, 0x00	; 0
+ 54c:	40 e0       	ldi	r20, 0x00	; 0
+ 54e:	81 e0       	ldi	r24, 0x01	; 1
+ 550:	90 e0       	ldi	r25, 0x00	; 0
+ 552:	51 91       	ld	r21, Z+
+ 554:	34 2f       	mov	r19, r20
+ 556:	36 95       	lsr	r19
+ 558:	36 95       	lsr	r19
+ 55a:	36 95       	lsr	r19
+ 55c:	24 2f       	mov	r18, r20
+ 55e:	27 70       	andi	r18, 0x07	; 7
+ 560:	51 30       	cpi	r21, 0x01	; 1
+ 562:	09 f4       	brne	.+2      	; 0x566 <DIO_Init+0x1e>
+ 564:	43 c0       	rjmp	.+134    	; 0x5ec <DIO_Init+0xa4>
+ 566:	20 f0       	brcs	.+8      	; 0x570 <DIO_Init+0x28>
+ 568:	52 30       	cpi	r21, 0x02	; 2
+ 56a:	09 f4       	brne	.+2      	; 0x56e <DIO_Init+0x26>
+ 56c:	82 c0       	rjmp	.+260    	; 0x672 <DIO_Init+0x12a>
+ 56e:	c5 c0       	rjmp	.+394    	; 0x6fa <DIO_Init+0x1b2>
+ 570:	32 30       	cpi	r19, 0x02	; 2
+ 572:	01 f1       	breq	.+64     	; 0x5b4 <DIO_Init+0x6c>
+ 574:	33 30       	cpi	r19, 0x03	; 3
+ 576:	61 f1       	breq	.+88     	; 0x5d0 <DIO_Init+0x88>
+ 578:	31 30       	cpi	r19, 0x01	; 1
+ 57a:	71 f0       	breq	.+28     	; 0x598 <DIO_Init+0x50>
+ 57c:	5a b3       	in	r21, 0x1a	; 26
+ 57e:	bc 01       	movw	r22, r24
+ 580:	02 c0       	rjmp	.+4      	; 0x586 <DIO_Init+0x3e>
+ 582:	66 0f       	add	r22, r22
+ 584:	77 1f       	adc	r23, r23
+ 586:	2a 95       	dec	r18
+ 588:	e2 f7       	brpl	.-8      	; 0x582 <DIO_Init+0x3a>
+ 58a:	9b 01       	movw	r18, r22
+ 58c:	35 2f       	mov	r19, r21
+ 58e:	32 2b       	or	r19, r18
+ 590:	3a bb       	out	0x1a, r19	; 26
+ 592:	3b b3       	in	r19, 0x1b	; 27
+ 594:	20 95       	com	r18
+ 596:	3d c0       	rjmp	.+122    	; 0x612 <DIO_Init+0xca>
+ 598:	57 b3       	in	r21, 0x17	; 23
+ 59a:	bc 01       	movw	r22, r24
+ 59c:	02 c0       	rjmp	.+4      	; 0x5a2 <DIO_Init+0x5a>
+ 59e:	66 0f       	add	r22, r22
+ 5a0:	77 1f       	adc	r23, r23
+ 5a2:	2a 95       	dec	r18
+ 5a4:	e2 f7       	brpl	.-8      	; 0x59e <DIO_Init+0x56>
+ 5a6:	9b 01       	movw	r18, r22
+ 5a8:	35 2f       	mov	r19, r21
+ 5aa:	32 2b       	or	r19, r18
+ 5ac:	37 bb       	out	0x17, r19	; 23
+ 5ae:	38 b3       	in	r19, 0x18	; 24
+ 5b0:	20 95       	com	r18
+ 5b2:	3e c0       	rjmp	.+124    	; 0x630 <DIO_Init+0xe8>
+ 5b4:	54 b3       	in	r21, 0x14	; 20
+ 5b6:	bc 01       	movw	r22, r24
+ 5b8:	02 c0       	rjmp	.+4      	; 0x5be <DIO_Init+0x76>
+ 5ba:	66 0f       	add	r22, r22
+ 5bc:	77 1f       	adc	r23, r23
+ 5be:	2a 95       	dec	r18
+ 5c0:	e2 f7       	brpl	.-8      	; 0x5ba <DIO_Init+0x72>
+ 5c2:	9b 01       	movw	r18, r22
+ 5c4:	35 2f       	mov	r19, r21
+ 5c6:	32 2b       	or	r19, r18
+ 5c8:	34 bb       	out	0x14, r19	; 20
+ 5ca:	35 b3       	in	r19, 0x15	; 21
+ 5cc:	20 95       	com	r18
+ 5ce:	3f c0       	rjmp	.+126    	; 0x64e <DIO_Init+0x106>
+ 5d0:	51 b3       	in	r21, 0x11	; 17
+ 5d2:	bc 01       	movw	r22, r24
+ 5d4:	02 c0       	rjmp	.+4      	; 0x5da <DIO_Init+0x92>
+ 5d6:	66 0f       	add	r22, r22
+ 5d8:	77 1f       	adc	r23, r23
+ 5da:	2a 95       	dec	r18
+ 5dc:	e2 f7       	brpl	.-8      	; 0x5d6 <DIO_Init+0x8e>
+ 5de:	9b 01       	movw	r18, r22
+ 5e0:	35 2f       	mov	r19, r21
+ 5e2:	32 2b       	or	r19, r18
+ 5e4:	31 bb       	out	0x11, r19	; 17
+ 5e6:	32 b3       	in	r19, 0x12	; 18
+ 5e8:	20 95       	com	r18
+ 5ea:	41 c0       	rjmp	.+130    	; 0x66e <DIO_Init+0x126>
+ 5ec:	32 30       	cpi	r19, 0x02	; 2
+ 5ee:	11 f1       	breq	.+68     	; 0x634 <DIO_Init+0xec>
+ 5f0:	33 30       	cpi	r19, 0x03	; 3
+ 5f2:	81 f1       	breq	.+96     	; 0x654 <DIO_Init+0x10c>
+ 5f4:	31 30       	cpi	r19, 0x01	; 1
+ 5f6:	79 f0       	breq	.+30     	; 0x616 <DIO_Init+0xce>
+ 5f8:	5a b3       	in	r21, 0x1a	; 26
+ 5fa:	bc 01       	movw	r22, r24
+ 5fc:	02 c0       	rjmp	.+4      	; 0x602 <DIO_Init+0xba>
+ 5fe:	66 0f       	add	r22, r22
+ 600:	77 1f       	adc	r23, r23
+ 602:	2a 95       	dec	r18
+ 604:	e2 f7       	brpl	.-8      	; 0x5fe <DIO_Init+0xb6>
+ 606:	9b 01       	movw	r18, r22
+ 608:	20 95       	com	r18
+ 60a:	35 2f       	mov	r19, r21
+ 60c:	32 23       	and	r19, r18
+ 60e:	3a bb       	out	0x1a, r19	; 26
+ 610:	3b b3       	in	r19, 0x1b	; 27
+ 612:	23 23       	and	r18, r19
+ 614:	42 c0       	rjmp	.+132    	; 0x69a <DIO_Init+0x152>
+ 616:	57 b3       	in	r21, 0x17	; 23
+ 618:	bc 01       	movw	r22, r24
+ 61a:	02 c0       	rjmp	.+4      	; 0x620 <DIO_Init+0xd8>
+ 61c:	66 0f       	add	r22, r22
+ 61e:	77 1f       	adc	r23, r23
+ 620:	2a 95       	dec	r18
+ 622:	e2 f7       	brpl	.-8      	; 0x61c <DIO_Init+0xd4>
+ 624:	9b 01       	movw	r18, r22
+ 626:	20 95       	com	r18
+ 628:	35 2f       	mov	r19, r21
+ 62a:	32 23       	and	r19, r18
+ 62c:	37 bb       	out	0x17, r19	; 23
+ 62e:	38 b3       	in	r19, 0x18	; 24
+ 630:	23 23       	and	r18, r19
+ 632:	43 c0       	rjmp	.+134    	; 0x6ba <DIO_Init+0x172>
+ 634:	54 b3       	in	r21, 0x14	; 20
+ 636:	bc 01       	movw	r22, r24
+ 638:	02 c0       	rjmp	.+4      	; 0x63e <DIO_Init+0xf6>
+ 63a:	66 0f       	add	r22, r22
+ 63c:	77 1f       	adc	r23, r23
+ 63e:	2a 95       	dec	r18
+ 640:	e2 f7       	brpl	.-8      	; 0x63a <DIO_Init+0xf2>
+ 642:	9b 01       	movw	r18, r22
+ 644:	20 95       	com	r18
+ 646:	35 2f       	mov	r19, r21
+ 648:	32 23       	and	r19, r18
+ 64a:	34 bb       	out	0x14, r19	; 20
+ 64c:	35 b3       	in	r19, 0x15	; 21
+ 64e:	23 23       	and	r18, r19
+ 650:	25 bb       	out	0x15, r18	; 21
+ 652:	53 c0       	rjmp	.+166    	; 0x6fa <DIO_Init+0x1b2>
+ 654:	51 b3       	in	r21, 0x11	; 17
+ 656:	bc 01       	movw	r22, r24
+ 658:	02 c0       	rjmp	.+4      	; 0x65e <DIO_Init+0x116>
+ 65a:	66 0f       	add	r22, r22
+ 65c:	77 1f       	adc	r23, r23
+ 65e:	2a 95       	dec	r18
+ 660:	e2 f7       	brpl	.-8      	; 0x65a <DIO_Init+0x112>
+ 662:	9b 01       	movw	r18, r22
+ 664:	20 95       	com	r18
+ 666:	35 2f       	mov	r19, r21
+ 668:	32 23       	and	r19, r18
+ 66a:	31 bb       	out	0x11, r19	; 17
+ 66c:	32 b3       	in	r19, 0x12	; 18
+ 66e:	23 23       	and	r18, r19
+ 670:	43 c0       	rjmp	.+134    	; 0x6f8 <DIO_Init+0x1b0>
+ 672:	32 30       	cpi	r19, 0x02	; 2
+ 674:	21 f1       	breq	.+72     	; 0x6be <DIO_Init+0x176>
+ 676:	33 30       	cpi	r19, 0x03	; 3
+ 678:	89 f1       	breq	.+98     	; 0x6dc <DIO_Init+0x194>
+ 67a:	31 30       	cpi	r19, 0x01	; 1
+ 67c:	81 f0       	breq	.+32     	; 0x69e <DIO_Init+0x156>
+ 67e:	5a b3       	in	r21, 0x1a	; 26
+ 680:	bc 01       	movw	r22, r24
+ 682:	02 c0       	rjmp	.+4      	; 0x688 <DIO_Init+0x140>
+ 684:	66 0f       	add	r22, r22
+ 686:	77 1f       	adc	r23, r23
+ 688:	2a 95       	dec	r18
+ 68a:	e2 f7       	brpl	.-8      	; 0x684 <DIO_Init+0x13c>
+ 68c:	9b 01       	movw	r18, r22
+ 68e:	36 2f       	mov	r19, r22
+ 690:	30 95       	com	r19
+ 692:	35 23       	and	r19, r21
+ 694:	3a bb       	out	0x1a, r19	; 26
+ 696:	3b b3       	in	r19, 0x1b	; 27
+ 698:	23 2b       	or	r18, r19
+ 69a:	2b bb       	out	0x1b, r18	; 27
+ 69c:	2e c0       	rjmp	.+92     	; 0x6fa <DIO_Init+0x1b2>
+ 69e:	57 b3       	in	r21, 0x17	; 23
+ 6a0:	bc 01       	movw	r22, r24
+ 6a2:	02 c0       	rjmp	.+4      	; 0x6a8 <DIO_Init+0x160>
+ 6a4:	66 0f       	add	r22, r22
+ 6a6:	77 1f       	adc	r23, r23
+ 6a8:	2a 95       	dec	r18
+ 6aa:	e2 f7       	brpl	.-8      	; 0x6a4 <DIO_Init+0x15c>
+ 6ac:	9b 01       	movw	r18, r22
+ 6ae:	36 2f       	mov	r19, r22
+ 6b0:	30 95       	com	r19
+ 6b2:	35 23       	and	r19, r21
+ 6b4:	37 bb       	out	0x17, r19	; 23
+ 6b6:	38 b3       	in	r19, 0x18	; 24
+ 6b8:	23 2b       	or	r18, r19
+ 6ba:	28 bb       	out	0x18, r18	; 24
+ 6bc:	1e c0       	rjmp	.+60     	; 0x6fa <DIO_Init+0x1b2>
+ 6be:	54 b3       	in	r21, 0x14	; 20
+ 6c0:	bc 01       	movw	r22, r24
+ 6c2:	02 c0       	rjmp	.+4      	; 0x6c8 <DIO_Init+0x180>
+ 6c4:	66 0f       	add	r22, r22
+ 6c6:	77 1f       	adc	r23, r23
+ 6c8:	2a 95       	dec	r18
+ 6ca:	e2 f7       	brpl	.-8      	; 0x6c4 <DIO_Init+0x17c>
+ 6cc:	9b 01       	movw	r18, r22
+ 6ce:	36 2f       	mov	r19, r22
+ 6d0:	30 95       	com	r19
+ 6d2:	35 23       	and	r19, r21
+ 6d4:	34 bb       	out	0x14, r19	; 20
+ 6d6:	35 b3       	in	r19, 0x15	; 21
+ 6d8:	23 2b       	or	r18, r19
+ 6da:	ba cf       	rjmp	.-140    	; 0x650 <DIO_Init+0x108>
+ 6dc:	51 b3       	in	r21, 0x11	; 17
+ 6de:	bc 01       	movw	r22, r24
+ 6e0:	02 c0       	rjmp	.+4      	; 0x6e6 <DIO_Init+0x19e>
+ 6e2:	66 0f       	add	r22, r22
+ 6e4:	77 1f       	adc	r23, r23
+ 6e6:	2a 95       	dec	r18
+ 6e8:	e2 f7       	brpl	.-8      	; 0x6e2 <DIO_Init+0x19a>
+ 6ea:	9b 01       	movw	r18, r22
+ 6ec:	36 2f       	mov	r19, r22
+ 6ee:	30 95       	com	r19
+ 6f0:	35 23       	and	r19, r21
+ 6f2:	31 bb       	out	0x11, r19	; 17
+ 6f4:	32 b3       	in	r19, 0x12	; 18
+ 6f6:	23 2b       	or	r18, r19
+ 6f8:	22 bb       	out	0x12, r18	; 18
+ 6fa:	4f 5f       	subi	r20, 0xFF	; 255
+ 6fc:	40 32       	cpi	r20, 0x20	; 32
+ 6fe:	09 f0       	breq	.+2      	; 0x702 <DIO_Init+0x1ba>
+ 700:	28 cf       	rjmp	.-432    	; 0x552 <DIO_Init+0xa>
+ 702:	08 95       	ret
+
+00000704 <__vector_9>:
+ 704:	1f 92       	push	r1
+ 706:	0f 92       	push	r0
+ 708:	0f b6       	in	r0, 0x3f	; 63
+ 70a:	0f 92       	push	r0
+ 70c:	11 24       	eor	r1, r1
+ 70e:	2f 93       	push	r18
+ 710:	3f 93       	push	r19
+ 712:	4f 93       	push	r20
+ 714:	5f 93       	push	r21
+ 716:	6f 93       	push	r22
+ 718:	7f 93       	push	r23
+ 71a:	8f 93       	push	r24
+ 71c:	9f 93       	push	r25
+ 71e:	af 93       	push	r26
+ 720:	bf 93       	push	r27
+ 722:	ef 93       	push	r30
+ 724:	ff 93       	push	r31
+ 726:	e0 91 92 00 	lds	r30, 0x0092	; 0x800092 <Timer1_OVF_Fptr>
+ 72a:	f0 91 93 00 	lds	r31, 0x0093	; 0x800093 <Timer1_OVF_Fptr+0x1>
+ 72e:	30 97       	sbiw	r30, 0x00	; 0
+ 730:	09 f0       	breq	.+2      	; 0x734 <__vector_9+0x30>
+ 732:	09 95       	icall
+ 734:	ff 91       	pop	r31
+ 736:	ef 91       	pop	r30
+ 738:	bf 91       	pop	r27
+ 73a:	af 91       	pop	r26
+ 73c:	9f 91       	pop	r25
+ 73e:	8f 91       	pop	r24
+ 740:	7f 91       	pop	r23
+ 742:	6f 91       	pop	r22
+ 744:	5f 91       	pop	r21
+ 746:	4f 91       	pop	r20
+ 748:	3f 91       	pop	r19
+ 74a:	2f 91       	pop	r18
+ 74c:	0f 90       	pop	r0
+ 74e:	0f be       	out	0x3f, r0	; 63
+ 750:	0f 90       	pop	r0
+ 752:	1f 90       	pop	r1
+ 754:	18 95       	reti
+
+00000756 <__vector_7>:
+ 756:	1f 92       	push	r1
+ 758:	0f 92       	push	r0
+ 75a:	0f b6       	in	r0, 0x3f	; 63
+ 75c:	0f 92       	push	r0
+ 75e:	11 24       	eor	r1, r1
+ 760:	2f 93       	push	r18
+ 762:	3f 93       	push	r19
+ 764:	4f 93       	push	r20
+ 766:	5f 93       	push	r21
+ 768:	6f 93       	push	r22
+ 76a:	7f 93       	push	r23
+ 76c:	8f 93       	push	r24
+ 76e:	9f 93       	push	r25
+ 770:	af 93       	push	r26
+ 772:	bf 93       	push	r27
+ 774:	ef 93       	push	r30
+ 776:	ff 93       	push	r31
+ 778:	e0 91 90 00 	lds	r30, 0x0090	; 0x800090 <Timer1_OCA_Fptr>
+ 77c:	f0 91 91 00 	lds	r31, 0x0091	; 0x800091 <Timer1_OCA_Fptr+0x1>
+ 780:	30 97       	sbiw	r30, 0x00	; 0
+ 782:	09 f0       	breq	.+2      	; 0x786 <__vector_7+0x30>
+ 784:	09 95       	icall
+ 786:	ff 91       	pop	r31
+ 788:	ef 91       	pop	r30
+ 78a:	bf 91       	pop	r27
+ 78c:	af 91       	pop	r26
+ 78e:	9f 91       	pop	r25
+ 790:	8f 91       	pop	r24
+ 792:	7f 91       	pop	r23
+ 794:	6f 91       	pop	r22
+ 796:	5f 91       	pop	r21
+ 798:	4f 91       	pop	r20
+ 79a:	3f 91       	pop	r19
+ 79c:	2f 91       	pop	r18
+ 79e:	0f 90       	pop	r0
+ 7a0:	0f be       	out	0x3f, r0	; 63
+ 7a2:	0f 90       	pop	r0
+ 7a4:	1f 90       	pop	r1
+ 7a6:	18 95       	reti
+
+000007a8 <__vector_8>:
+ 7a8:	1f 92       	push	r1
+ 7aa:	0f 92       	push	r0
+ 7ac:	0f b6       	in	r0, 0x3f	; 63
+ 7ae:	0f 92       	push	r0
+ 7b0:	11 24       	eor	r1, r1
+ 7b2:	2f 93       	push	r18
+ 7b4:	3f 93       	push	r19
+ 7b6:	4f 93       	push	r20
+ 7b8:	5f 93       	push	r21
+ 7ba:	6f 93       	push	r22
+ 7bc:	7f 93       	push	r23
+ 7be:	8f 93       	push	r24
+ 7c0:	9f 93       	push	r25
+ 7c2:	af 93       	push	r26
+ 7c4:	bf 93       	push	r27
+ 7c6:	ef 93       	push	r30
+ 7c8:	ff 93       	push	r31
+ 7ca:	e0 91 8e 00 	lds	r30, 0x008E	; 0x80008e <Timer1_OCB_Fptr>
+ 7ce:	f0 91 8f 00 	lds	r31, 0x008F	; 0x80008f <Timer1_OCB_Fptr+0x1>
+ 7d2:	30 97       	sbiw	r30, 0x00	; 0
+ 7d4:	09 f0       	breq	.+2      	; 0x7d8 <__vector_8+0x30>
+ 7d6:	09 95       	icall
+ 7d8:	ff 91       	pop	r31
+ 7da:	ef 91       	pop	r30
+ 7dc:	bf 91       	pop	r27
+ 7de:	af 91       	pop	r26
+ 7e0:	9f 91       	pop	r25
+ 7e2:	8f 91       	pop	r24
+ 7e4:	7f 91       	pop	r23
+ 7e6:	6f 91       	pop	r22
+ 7e8:	5f 91       	pop	r21
+ 7ea:	4f 91       	pop	r20
+ 7ec:	3f 91       	pop	r19
+ 7ee:	2f 91       	pop	r18
+ 7f0:	0f 90       	pop	r0
+ 7f2:	0f be       	out	0x3f, r0	; 63
+ 7f4:	0f 90       	pop	r0
+ 7f6:	1f 90       	pop	r1
+ 7f8:	18 95       	reti
+
+000007fa <__vector_6>:
+ 7fa:	1f 92       	push	r1
+ 7fc:	0f 92       	push	r0
+ 7fe:	0f b6       	in	r0, 0x3f	; 63
+ 800:	0f 92       	push	r0
+ 802:	11 24       	eor	r1, r1
+ 804:	2f 93       	push	r18
+ 806:	3f 93       	push	r19
+ 808:	4f 93       	push	r20
+ 80a:	5f 93       	push	r21
+ 80c:	6f 93       	push	r22
+ 80e:	7f 93       	push	r23
+ 810:	8f 93       	push	r24
+ 812:	9f 93       	push	r25
+ 814:	af 93       	push	r26
+ 816:	bf 93       	push	r27
+ 818:	ef 93       	push	r30
+ 81a:	ff 93       	push	r31
+ 81c:	e0 91 8c 00 	lds	r30, 0x008C	; 0x80008c <__data_end>
+ 820:	f0 91 8d 00 	lds	r31, 0x008D	; 0x80008d <__data_end+0x1>
+ 824:	30 97       	sbiw	r30, 0x00	; 0
+ 826:	09 f0       	breq	.+2      	; 0x82a <__DATA_REGION_LENGTH__+0x2a>
+ 828:	09 95       	icall
+ 82a:	ff 91       	pop	r31
+ 82c:	ef 91       	pop	r30
+ 82e:	bf 91       	pop	r27
+ 830:	af 91       	pop	r26
+ 832:	9f 91       	pop	r25
+ 834:	8f 91       	pop	r24
+ 836:	7f 91       	pop	r23
+ 838:	6f 91       	pop	r22
+ 83a:	5f 91       	pop	r21
+ 83c:	4f 91       	pop	r20
+ 83e:	3f 91       	pop	r19
+ 840:	2f 91       	pop	r18
+ 842:	0f 90       	pop	r0
+ 844:	0f be       	out	0x3f, r0	; 63
+ 846:	0f 90       	pop	r0
+ 848:	1f 90       	pop	r1
+ 84a:	18 95       	reti
+
+0000084c <__vector_13>:
+ 84c:	1f 92       	push	r1
+ 84e:	0f 92       	push	r0
+ 850:	0f b6       	in	r0, 0x3f	; 63
+ 852:	0f 92       	push	r0
+ 854:	11 24       	eor	r1, r1
+ 856:	2f 93       	push	r18
+ 858:	3f 93       	push	r19
+ 85a:	4f 93       	push	r20
+ 85c:	5f 93       	push	r21
+ 85e:	6f 93       	push	r22
+ 860:	7f 93       	push	r23
+ 862:	8f 93       	push	r24
+ 864:	9f 93       	push	r25
+ 866:	af 93       	push	r26
+ 868:	bf 93       	push	r27
+ 86a:	ef 93       	push	r30
+ 86c:	ff 93       	push	r31
+ 86e:	e0 91 96 00 	lds	r30, 0x0096	; 0x800096 <UART_RX_Fptr>
+ 872:	f0 91 97 00 	lds	r31, 0x0097	; 0x800097 <UART_RX_Fptr+0x1>
+ 876:	30 97       	sbiw	r30, 0x00	; 0
+ 878:	09 f0       	breq	.+2      	; 0x87c <__stack+0x1d>
+ 87a:	09 95       	icall
+ 87c:	ff 91       	pop	r31
+ 87e:	ef 91       	pop	r30
+ 880:	bf 91       	pop	r27
+ 882:	af 91       	pop	r26
+ 884:	9f 91       	pop	r25
+ 886:	8f 91       	pop	r24
+ 888:	7f 91       	pop	r23
+ 88a:	6f 91       	pop	r22
+ 88c:	5f 91       	pop	r21
+ 88e:	4f 91       	pop	r20
+ 890:	3f 91       	pop	r19
+ 892:	2f 91       	pop	r18
+ 894:	0f 90       	pop	r0
+ 896:	0f be       	out	0x3f, r0	; 63
+ 898:	0f 90       	pop	r0
+ 89a:	1f 90       	pop	r1
+ 89c:	18 95       	reti
+
+0000089e <__vector_15>:
+ 89e:	1f 92       	push	r1
+ 8a0:	0f 92       	push	r0
+ 8a2:	0f b6       	in	r0, 0x3f	; 63
+ 8a4:	0f 92       	push	r0
+ 8a6:	11 24       	eor	r1, r1
+ 8a8:	2f 93       	push	r18
+ 8aa:	3f 93       	push	r19
+ 8ac:	4f 93       	push	r20
+ 8ae:	5f 93       	push	r21
+ 8b0:	6f 93       	push	r22
+ 8b2:	7f 93       	push	r23
+ 8b4:	8f 93       	push	r24
+ 8b6:	9f 93       	push	r25
+ 8b8:	af 93       	push	r26
+ 8ba:	bf 93       	push	r27
+ 8bc:	ef 93       	push	r30
+ 8be:	ff 93       	push	r31
+ 8c0:	e0 91 94 00 	lds	r30, 0x0094	; 0x800094 <UART_TX_Fptr>
+ 8c4:	f0 91 95 00 	lds	r31, 0x0095	; 0x800095 <UART_TX_Fptr+0x1>
+ 8c8:	30 97       	sbiw	r30, 0x00	; 0
+ 8ca:	09 f0       	breq	.+2      	; 0x8ce <__vector_15+0x30>
+ 8cc:	09 95       	icall
+ 8ce:	ff 91       	pop	r31
+ 8d0:	ef 91       	pop	r30
+ 8d2:	bf 91       	pop	r27
+ 8d4:	af 91       	pop	r26
+ 8d6:	9f 91       	pop	r25
+ 8d8:	8f 91       	pop	r24
+ 8da:	7f 91       	pop	r23
+ 8dc:	6f 91       	pop	r22
+ 8de:	5f 91       	pop	r21
+ 8e0:	4f 91       	pop	r20
+ 8e2:	3f 91       	pop	r19
+ 8e4:	2f 91       	pop	r18
+ 8e6:	0f 90       	pop	r0
+ 8e8:	0f be       	out	0x3f, r0	; 63
+ 8ea:	0f 90       	pop	r0
+ 8ec:	1f 90       	pop	r1
+ 8ee:	18 95       	reti
+
+000008f0 <WDT_Set>:
+ 8f0:	88 60       	ori	r24, 0x08	; 8
+ 8f2:	91 b5       	in	r25, 0x21	; 33
+ 8f4:	98 61       	ori	r25, 0x18	; 24
+ 8f6:	91 bd       	out	0x21, r25	; 33
+ 8f8:	81 bd       	out	0x21, r24	; 33
+ 8fa:	08 95       	ret
+
+000008fc <WDT_Stop>:
+ 8fc:	88 e1       	ldi	r24, 0x18	; 24
+ 8fe:	81 bd       	out	0x21, r24	; 33
+ 900:	11 bc       	out	0x21, r1	; 33
+ 902:	08 95       	ret
+
+00000904 <__udivmodsi4>:
+ 904:	a1 e2       	ldi	r26, 0x21	; 33
+ 906:	1a 2e       	mov	r1, r26
+ 908:	aa 1b       	sub	r26, r26
+ 90a:	bb 1b       	sub	r27, r27
+ 90c:	fd 01       	movw	r30, r26
+ 90e:	0d c0       	rjmp	.+26     	; 0x92a <__udivmodsi4_ep>
+
+00000910 <__udivmodsi4_loop>:
+ 910:	aa 1f       	adc	r26, r26
+ 912:	bb 1f       	adc	r27, r27
+ 914:	ee 1f       	adc	r30, r30
+ 916:	ff 1f       	adc	r31, r31
+ 918:	a2 17       	cp	r26, r18
+ 91a:	b3 07       	cpc	r27, r19
+ 91c:	e4 07       	cpc	r30, r20
+ 91e:	f5 07       	cpc	r31, r21
+ 920:	20 f0       	brcs	.+8      	; 0x92a <__udivmodsi4_ep>
+ 922:	a2 1b       	sub	r26, r18
+ 924:	b3 0b       	sbc	r27, r19
+ 926:	e4 0b       	sbc	r30, r20
+ 928:	f5 0b       	sbc	r31, r21
+
+0000092a <__udivmodsi4_ep>:
+ 92a:	66 1f       	adc	r22, r22
+ 92c:	77 1f       	adc	r23, r23
+ 92e:	88 1f       	adc	r24, r24
+ 930:	99 1f       	adc	r25, r25
+ 932:	1a 94       	dec	r1
+ 934:	69 f7       	brne	.-38     	; 0x910 <__udivmodsi4_loop>
+ 936:	60 95       	com	r22
+ 938:	70 95       	com	r23
+ 93a:	80 95       	com	r24
+ 93c:	90 95       	com	r25
+ 93e:	9b 01       	movw	r18, r22
+ 940:	ac 01       	movw	r20, r24
+ 942:	bd 01       	movw	r22, r26
+ 944:	cf 01       	movw	r24, r30
+ 946:	08 95       	ret
+
+00000948 <__divmodsi4>:
+ 948:	05 2e       	mov	r0, r21
+ 94a:	97 fb       	bst	r25, 7
+ 94c:	1e f4       	brtc	.+6      	; 0x954 <__divmodsi4+0xc>
+ 94e:	00 94       	com	r0
+ 950:	0e 94 bb 04 	call	0x976	; 0x976 <__negsi2>
+ 954:	57 fd       	sbrc	r21, 7
+ 956:	07 d0       	rcall	.+14     	; 0x966 <__divmodsi4_neg2>
+ 958:	0e 94 82 04 	call	0x904	; 0x904 <__udivmodsi4>
+ 95c:	07 fc       	sbrc	r0, 7
+ 95e:	03 d0       	rcall	.+6      	; 0x966 <__divmodsi4_neg2>
+ 960:	4e f4       	brtc	.+18     	; 0x974 <__divmodsi4_exit>
+ 962:	0c 94 bb 04 	jmp	0x976	; 0x976 <__negsi2>
+
+00000966 <__divmodsi4_neg2>:
+ 966:	50 95       	com	r21
+ 968:	40 95       	com	r20
+ 96a:	30 95       	com	r19
+ 96c:	21 95       	neg	r18
+ 96e:	3f 4f       	sbci	r19, 0xFF	; 255
+ 970:	4f 4f       	sbci	r20, 0xFF	; 255
+ 972:	5f 4f       	sbci	r21, 0xFF	; 255
+
+00000974 <__divmodsi4_exit>:
+ 974:	08 95       	ret
+
+00000976 <__negsi2>:
+ 976:	90 95       	com	r25
+ 978:	80 95       	com	r24
+ 97a:	70 95       	com	r23
+ 97c:	61 95       	neg	r22
+ 97e:	7f 4f       	sbci	r23, 0xFF	; 255
+ 980:	8f 4f       	sbci	r24, 0xFF	; 255
+ 982:	9f 4f       	sbci	r25, 0xFF	; 255
+ 984:	08 95       	ret
+
+00000986 <_exit>:
+ 986:	f8 94       	cli
+
+00000988 <__stop_program>:
+ 988:	ff cf       	rjmp	.-2      	; 0x988 <__stop_program>
